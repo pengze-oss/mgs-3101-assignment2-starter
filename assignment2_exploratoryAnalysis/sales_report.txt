@@ -1,0 +1,27 @@
+Exploratory and Descriptive Sales Analysis
+
+Data Structure and Quality
+
+This analysis uses the provided Sales-Export_2019-2020.csv dataset. Although the starter materials describe it as coffee shop data, its actual categories include clothing, games, books, and electronics. I therefore analyze it as a general sales dataset. It contains 1,000 rows and 10 columns, including country, order value in euros, cost, date, product category, customer and sales staff fields, device type, and order ID. Each order ID is unique. No blank fields were found in the original records. Column names contain extra spaces, and some monetary values contain thousands separators. The script standardizes column names, converts monetary values to numeric types, parses dates, and checks missing values after conversion.
+
+Descriptive Findings
+
+First, average order value is EUR 113,361.74, compared with a median of EUR 105,419.43. The standard deviation is EUR 61,775.34, and values range from EUR 15,100.57 to EUR 383,996.76. The mean exceeding the median suggests that larger orders pull the average upward. Total order revenue is EUR 113,361,738.71.
+
+Second, average recorded cost is EUR 94,369.31, with a median of EUR 87,094.76 and a standard deviation of EUR 51,540.02. The difference between total revenue and recorded costs is EUR 18,992,427.72, approximately 16.75% of revenue. This is an estimated gross margin, not net profit, because other operating expenses are unknown.
+
+Third, category performance varies. Clothing leads total revenue at EUR 17.66 million from 155 orders, followed by Games at EUR 15.32 million and Appliances at EUR 15.14 million. Accessories has only 35 orders but an average order value of approximately EUR 134,398.02. High average order value and high total revenue are therefore different measures of performance.
+
+The script compares mean order value with an illustrative EUR 100,000 planning benchmark. This round figure is close to the observed median and provides a useful reference for comparing typical order size. The average exceeds the benchmark by EUR 13,361.74. It is not an official company target.
+
+Recommendations
+
+1. Prioritize inventory and sales support for Clothing, Games, and Appliances. Together these categories generate approximately EUR 48.12 million, or 42.45% of total revenue. Monitor availability and demand before reallocating resources.
+
+2. Test targeted promotions for Accessories. Its average order value is approximately EUR 134,398 despite its low order count. A controlled promotion could test whether order volume can increase without reducing margins. The observed average alone does not establish that a promotion will succeed.
+
+3. Monitor gross margin by category instead of relying only on revenue. Outdoors has approximately 17.79% gross margin, compared with approximately 16.66% for Clothing. Management should investigate product costs and other expenses before shifting investment.
+
+Questions and Conclusion
+
+Are the unusually large order values wholesale transactions? Do the recorded costs include shipping or labor? Are category differences consistent across countries and seasons? What effects do promotions have on margins and customer demand? Additional business context would help answer these questions. Overall, descriptive statistics reveal meaningful differences in order size, cost, and category performance, but they do not establish causal relationships.
