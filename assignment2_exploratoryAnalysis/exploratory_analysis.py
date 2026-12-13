@@ -30,3 +30,10 @@ print("\nHighest order value:", highest)
 print(df.loc[df["order_value_EUR"].eq(highest)].to_string(index=False))
 print("\nLowest order value:", lowest)
 print(df.loc[df["order_value_EUR"].eq(lowest)].to_string(index=False))
+
+average = df["order_value_EUR"].mean()
+threshold = 100000  # Illustrative planning benchmark, not a company target.
+if average >= threshold:
+    print(f"Average order value EUR {average:,.2f} meets the EUR {threshold:,} benchmark.")
+else:
+    print(f"Average order value EUR {average:,.2f} is below the EUR {threshold:,} benchmark.")
