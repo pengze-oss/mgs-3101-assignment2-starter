@@ -23,3 +23,10 @@ print("\nDescriptive statistics:\n", df[numeric].agg(["count", "mean", "median",
 
 category_sales = df.groupby("category")["order_value_EUR"].agg(["count", "sum", "mean"]).sort_values("sum", ascending=False)
 print("\nCategory sales:\n", category_sales.round(2))
+
+highest = df["order_value_EUR"].max()
+lowest = df["order_value_EUR"].min()
+print("\nHighest order value:", highest)
+print(df.loc[df["order_value_EUR"].eq(highest)].to_string(index=False))
+print("\nLowest order value:", lowest)
+print(df.loc[df["order_value_EUR"].eq(lowest)].to_string(index=False))
