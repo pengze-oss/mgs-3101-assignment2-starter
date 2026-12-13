@@ -37,3 +37,9 @@ if average >= threshold:
     print(f"Average order value EUR {average:,.2f} meets the EUR {threshold:,} benchmark.")
 else:
     print(f"Average order value EUR {average:,.2f} is below the EUR {threshold:,} benchmark.")
+
+print("\nFindings summary")
+print(f"The dataset contains {len(df)} orders and {len(df.columns)} columns.")
+print(f"Total revenue: EUR {df['order_value_EUR'].sum():,.2f}.")
+print(f"Mean order value: EUR {average:,.2f}; median: EUR {df['order_value_EUR'].median():,.2f}.")
+print(f"Top revenue category: {category_sales.index[0]}.")
