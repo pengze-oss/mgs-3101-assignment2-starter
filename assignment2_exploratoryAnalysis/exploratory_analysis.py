@@ -43,3 +43,13 @@ print(f"The dataset contains {len(df)} orders and {len(df.columns)} columns.")
 print(f"Total revenue: EUR {df['order_value_EUR'].sum():,.2f}.")
 print(f"Mean order value: EUR {average:,.2f}; median: EUR {df['order_value_EUR'].median():,.2f}.")
 print(f"Top revenue category: {category_sales.index[0]}.")
+
+print("\nRecommendation 1: prioritize high-revenue categories")
+print(category_sales.head(3).round(2))
+print("\nRecommendation 2: test promotion of high-value categories")
+print(category_sales.sort_values("mean", ascending=False).head(3).round(2))
+print("\nRecommendation 3: monitor gross margins by category")
+margin = df.groupby("category")[numeric].sum()
+margin["gross_profit"] = margin["order_value_EUR"] - margin["cost"]
+margin["gross_margin_pct"] = 100 * margin["gross_profit"] / margin["order_value_EUR"]
+print(margin.sort_values("gross_margin_pct", ascending=False).round(2))
