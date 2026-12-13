@@ -14,3 +14,6 @@ print("\nDataset shape:", df.shape)
 print("\nColumn data types:\n", df.dtypes)
 
 print("\nFirst five rows:\n", df.head().to_string(index=False))
+
+print("\nMissing values by column:\n", df.isna().sum())
+print("Duplicate order IDs:", df["order_id"].duplicated().sum())
