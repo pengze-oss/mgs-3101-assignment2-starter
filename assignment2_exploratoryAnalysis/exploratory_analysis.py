@@ -17,3 +17,6 @@ print("\nFirst five rows:\n", df.head().to_string(index=False))
 
 print("\nMissing values by column:\n", df.isna().sum())
 print("Duplicate order IDs:", df["order_id"].duplicated().sum())
+
+numeric = ["order_value_EUR", "cost"]
+print("\nDescriptive statistics:\n", df[numeric].agg(["count", "mean", "median", "min", "max", "std"]).round(2))
