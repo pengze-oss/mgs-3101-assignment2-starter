@@ -10,3 +10,5 @@ for column in ["order_value_EUR", "cost"]:
 df["date"] = pd.to_datetime(df["date"], format="%m/%d/%Y", errors="coerce")
 
 print("\nDataset shape:", df.shape)
+
+print("\nColumn data types:\n", df.dtypes)
