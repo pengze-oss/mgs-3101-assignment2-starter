@@ -8,3 +8,5 @@ df.columns = df.columns.str.strip()
 for column in ["order_value_EUR", "cost"]:
     df[column] = pd.to_numeric(df[column].astype(str).str.replace(",", "", regex=False), errors="coerce")
 df["date"] = pd.to_datetime(df["date"], format="%m/%d/%Y", errors="coerce")
+
+print("\nDataset shape:", df.shape)
