@@ -12,3 +12,5 @@ df["date"] = pd.to_datetime(df["date"], format="%m/%d/%Y", errors="coerce")
 print("\nDataset shape:", df.shape)
 
 print("\nColumn data types:\n", df.dtypes)
+
+print("\nFirst five rows:\n", df.head().to_string(index=False))
