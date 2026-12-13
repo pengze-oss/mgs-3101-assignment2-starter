@@ -20,3 +20,6 @@ print("Duplicate order IDs:", df["order_id"].duplicated().sum())
 
 numeric = ["order_value_EUR", "cost"]
 print("\nDescriptive statistics:\n", df[numeric].agg(["count", "mean", "median", "min", "max", "std"]).round(2))
+
+category_sales = df.groupby("category")["order_value_EUR"].agg(["count", "sum", "mean"]).sort_values("sum", ascending=False)
+print("\nCategory sales:\n", category_sales.round(2))
