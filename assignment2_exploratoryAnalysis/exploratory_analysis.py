@@ -1,0 +1,10 @@
+from pathlib import Path
+import pandas as pd
+
+# Load the original starter dataset without modifying it.
+data_path = Path(__file__).resolve().parents[1] / "data" / "Sales-Export_2019-2020.csv"
+df = pd.read_csv(data_path, thousands=",")
+df.columns = df.columns.str.strip()
+for column in ["order_value_EUR", "cost"]:
+    df[column] = pd.to_numeric(df[column].astype(str).str.replace(",", "", regex=False), errors="coerce")
+df["date"] = pd.to_datetime(df["date"], format="%m/%d/%Y", errors="coerce")
